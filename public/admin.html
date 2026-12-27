@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Backstage — Kara</title>
+  <meta name="theme-color" content="#07040c">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Press+Start+2P&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body class="admin-body">
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-noise"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="scanlines"></div>
+  </div>
+
+  <!-- Login -->
+  <section class="login-view" id="login-view">
+    <div class="login-card">
+      <div class="window-bar login-window-bar">
+        <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <span class="window-title">KARA_BACKSTAGE.exe <span class="window-status">— accès privé</span></span>
+      </div>
+      <div class="login-card-body">
+        <div class="login-spark" aria-hidden="true">✦</div>
+        <p class="eyebrow"><span class="pulse-dot"></span> Espace admin</p>
+        <h1>Backstage <em>Kara</em></h1>
+        <p class="login-sub">Entre le mot de passe pour gérer les séries, les photos et le contenu du site.</p>
+        <form id="login-form" novalidate>
+          <label class="field-label" for="login-password">Mot de passe admin</label>
+          <div class="password-field">
+            <input type="password" id="login-password" name="password" autocomplete="current-password" placeholder="••••••••••••" required autofocus>
+            <button type="button" class="password-toggle" id="toggle-password" aria-label="Afficher le mot de passe">Voir</button>
+          </div>
+          <p class="form-error" id="login-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block" id="login-submit">Entrer dans le backstage <span aria-hidden="true">→</span></button>
+        </form>
+        <a class="login-back" href="/">← Retour au site</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin app -->
+  <div id="admin-app" hidden>
+    <header class="admin-header">
+      <a class="brand" href="/" aria-label="Kara — site public">
+        <span class="brand-star" aria-hidden="true">✦</span>
+        <span class="brand-text">KARA</span>
+        <span class="brand-sub">BACKSTAGE</span>
+      </a>
+      <div class="admin-header-actions">
+        <a class="btn btn-small btn-ghost" href="/" target="_blank" rel="noopener">Voir le site <span aria-hidden="true">↗</span></a>
+        <button class="btn btn-small btn-ghost" id="logout-btn" type="button">Déconnexion</button>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      <nav class="admin-nav" aria-label="Navigation admin">
+        <button class="admin-nav-btn active" type="button" data-tab="overview"><span class="nav-num">00</span> Aperçu</button>
+        <button class="admin-nav-btn" type="button" data-tab="series"><span class="nav-num">01</span> Séries</button>
+        <button class="admin-nav-btn" type="button" data-tab="photos"><span class="nav-num">02</span> Photos</button>
+        <button class="admin-nav-btn" type="button" data-tab="settings"><span class="nav-num">03</span> Site</button>
+        <button class="admin-nav-btn" type="button" data-tab="security"><span class="nav-num">04</span> Sécurité</button>
+        <div class="admin-nav-note">
+          <span class="pulse-dot"></span>
+          <span>Mode admin actif</span>
+        </div>
+      </nav>
+
+      <main class="admin-main">
+        <!-- Overview -->
+        <section class="admin-tab active" id="tab-overview" data-tab-panel="overview">
+          <div class="admin-page-head">
+            <div>
+              <p class="eyebrow"><span class="pulse-dot"></span> Backstage</p>
+              <h1>Aperçu du <em>book</em></h1>
+              <p>Bienvenue dans ton espace. Ajoute des photos, organise tes séries et personnalise ton site.</p>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card stat-pink">
+              <span class="stat-label">Photos</span>
+              <strong id="stat-photos">00</strong>
+              <span class="stat-sub">dans le book</span>
+            </article>
+            <article class="stat-card stat-cyan">
+              <span class="stat-label">Séries</span>
+              <strong id="stat-series">00</strong>
+              <span class="stat-sub">chapitres</span>
+            </article>
+            <article class="stat-card stat-lime">
+              <span class="stat-label">Publiées</span>
+              <strong id="stat-published">00</strong>
+              <span class="stat-sub">visibles sur le site</span>
+            </article>
+            <article class="stat-card stat-violet">
+              <span class="stat-label">Masquées</span>
+              <strong id="stat-hidden">00</strong>
+              <span class="stat-sub">en brouillon</span>
+            </article>
+          </div>
+
+          <div class="admin-notice" id="demo-notice" hidden>
+            <span class="notice-icon" aria-hidden="true">✦</span>
+            <div>
+              <strong>Contenu de démo détecté.</strong>
+              <p>Les visuels marqués « DÉMO » sont des placeholders. Supprime-les depuis l’onglet Photos dès que tu as envoyé les vraies photos.</p>
+            </div>
+            <button class="btn btn-small btn-ghost" type="button" data-goto="photos">Gérer les photos</button>
+          </div>
+
+          <div class="quick-grid">
+            <button class="quick-card" type="button" data-goto="photos">
+              <span class="quick-icon">＋</span>
+              <span><strong>Ajouter des photos</strong><small>Glisse-dépose ou sélectionne plusieurs images</small></span>
+              <span class="quick-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="quick-card" type="button" data-goto="series">
+              <span class="quick-icon">◈</span>
+              <span><strong>Créer une série</strong><small>Portrait, éditorial, mode, argentique…</small></span>
+              <span class="quick-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="quick-card" type="button" data-goto="settings">
+              <span class="quick-icon">✎</span>
+              <span><strong>Modifier le site</strong><small>Textes, bio, Instagram, contact</small></span>
+              <span class="quick-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="admin-section-head">
+            <h2>Dernières photos</h2>
+            <button class="btn btn-small btn-ghost" type="button" data-goto="photos">Tout voir →</button>
+          </div>
+          <div class="recent-grid" id="recent-photos"></div>
+        </section>
+
+        <!-- Series -->
+        <section class="admin-tab" id="tab-series" data-tab-panel="series">
+          <div class="admin-page-head admin-page-head-row">
+            <div>
+              <p class="eyebrow"><span class="pulse-dot"></span> Organisation</p>
+              <h1>Les <em>séries</em></h1>
+              <p>Chaque série apparaît comme un chapitre du book. Réordonne-les avec les flèches.</p>
+            </div>
+            <button class="btn btn-primary" type="button" id="new-series-btn">＋ Nouvelle série</button>
+          </div>
+          <div class="series-admin-list" id="series-admin-list"></div>
+        </section>
+
+        <!-- Photos -->
+        <section class="admin-tab" id="tab-photos" data-tab-panel="photos">
+          <div class="admin-page-head admin-page-head-row">
+            <div>
+              <p class="eyebrow"><span class="pulse-dot"></span> Galerie</p>
+              <h1>Les <em>photos</em></h1>
+              <p>Ajoute, classe, masque ou supprime des photos. Elles sont compressées automatiquement en WebP.</p>
+            </div>
+          </div>
+
+          <div class="upload-panel">
+            <div class="upload-panel-head">
+              <h2>Ajouter des photos</h2>
+              <div class="upload-target">
+                <label for="upload-series">Série de destination</label>
+                <select id="upload-series"></select>
+              </div>
+            </div>
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Déposer ou sélectionner des photos">
+              <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple hidden>
+              <span class="dropzone-icon" aria-hidden="true">⇪</span>
+              <strong>Glisse tes photos ici</strong>
+              <span>ou clique pour choisir des fichiers · JPG, PNG, WebP, GIF, AVIF · max 25 Mo</span>
+            </div>
+            <div class="upload-queue" id="upload-queue" aria-live="polite"></div>
+          </div>
+
+          <div class="photos-toolbar">
+            <h2>Toutes les photos <span class="count-pill" id="photos-count-pill">00</span></h2>
+            <div class="toolbar-filter">
+              <label for="photo-series-filter">Filtrer :</label>
+              <select id="photo-series-filter"></select>
+            </div>
+          </div>
+          <div class="admin-photo-grid" id="photos-admin-grid"></div>
+          <div class="empty-state" id="admin-photos-empty" hidden>
+            <span class="empty-star" aria-hidden="true">✦</span>
+            <h3>Aucune photo</h3>
+            <p>Ajoute ta première photo avec la zone ci-dessus.</p>
+          </div>
+        </section>
+
+        <!-- Settings -->
+        <section class="admin-tab" id="tab-settings" data-tab-panel="settings">
+          <div class="admin-page-head">
+            <div>
+              <p class="eyebrow"><span class="pulse-dot"></span> Contenu du site</p>
+              <h1>Réglages du <em>site</em></h1>
+              <p>Modifie les textes, les liens et les informations affichées sur la page publique.</p>
+            </div>
+          </div>
+
+          <form class="admin-form" id="settings-form">
+            <div class="form-section">
+              <h2>Identité</h2>
+              <div class="form-grid two">
+                <label class="field">
+                  <span>Nom d’artiste</span>
+                  <input type="text" id="set-artist-name" maxlength="80" required>
+                </label>
+                <label class="field">
+                  <span>Tagline</span>
+                  <input type="text" id="set-tagline" maxlength="120">
+                </label>
+                <label class="field">
+                  <span>Localisation</span>
+                  <input type="text" id="set-location" maxlength="120" placeholder="Normandie, FR">
+                </label>
+                <label class="field">
+                  <span>Instagram (pseudo ou URL)</span>
+                  <input type="text" id="set-instagram" maxlength="120" placeholder="_kara_rch_">
+                </label>
+                <label class="field">
+                  <span>Email de contact <small>(optionnel)</small></span>
+                  <input type="email" id="set-email" maxlength="180" placeholder="hello@exemple.com">
+                </label>
+                <label class="field">
+                  <span>Note de bas de page</span>
+                  <input type="text" id="set-footer-note" maxlength="240">
+                </label>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h2>Accueil & book</h2>
+              <div class="form-grid two">
+                <label class="field">
+                  <span>Petit texte au-dessus du titre</span>
+                  <input type="text" id="set-hero-kicker" maxlength="140">
+                </label>
+                <label class="field">
+                  <span>Titre principal</span>
+                  <input type="text" id="set-hero-title" maxlength="80" placeholder="KARA">
+                </label>
+              </div>
+              <label class="field">
+                <span>Sous-titre d’accueil</span>
+                <textarea id="set-hero-subtitle" rows="2" maxlength="300"></textarea>
+              </label>
+              <label class="field checkbox-field">
+                <input type="checkbox" id="set-show-book">
+                <span><strong>Afficher la section « Le book »</strong><small>Décoche pour masquer le livre digital sur le site public.</small></span>
+              </label>
+            </div>
+
+            <div class="form-section">
+              <h2>À propos & contact</h2>
+              <label class="field">
+                <span>Texte « À propos »</span>
+                <textarea id="set-about-text" rows="4" maxlength="4000"></textarea>
+              </label>
+              <label class="field">
+                <span>Bio courte</span>
+                <textarea id="set-bio" rows="3" maxlength="2000"></textarea>
+              </label>
+              <label class="field">
+                <span>Texte de contact</span>
+                <textarea id="set-contact-text" rows="3" maxlength="2000"></textarea>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" id="save-settings-btn">Enregistrer les modifications</button>
+              <span class="form-status" id="settings-status" role="status"></span>
+            </div>
+          </form>
+        </section>
+
+        <!-- Security -->
+        <section class="admin-tab" id="tab-security" data-tab-panel="security">
+          <div class="admin-page-head">
+            <div>
+              <p class="eyebrow"><span class="pulse-dot"></span> Accès admin</p>
+              <h1>Sécurité & <em>sauvegarde</em></h1>
+              <p>Change ton mot de passe admin et exporte les données du site.</p>
+            </div>
+          </div>
+
+          <div class="security-grid">
+            <form class="admin-card" id="password-form">
+              <h2>Changer le mot de passe</h2>
+              <p class="card-sub">Le nouveau mot de passe doit contenir au moins 8 caractères. Il remplace le mot de passe par défaut.</p>
+              <label class="field">
+                <span>Mot de passe actuel</span>
+                <input type="password" id="pw-current" autocomplete="current-password" required>
+              </label>
+              <label class="field">
+                <span>Nouveau mot de passe</span>
+                <input type="password" id="pw-new" autocomplete="new-password" minlength="8" required>
+              </label>
+              <label class="field">
+                <span>Confirmer le nouveau mot de passe</span>
+                <input type="password" id="pw-confirm" autocomplete="new-password" minlength="8" required>
+              </label>
+              <p class="form-error" id="password-error" role="alert" hidden></p>
+              <p class="form-success" id="password-success" role="status" hidden></p>
+              <button class="btn btn-primary" type="submit" id="password-submit">Mettre à jour le mot de passe</button>
+            </form>
+
+            <div class="admin-card">
+              <h2>Sauvegarde</h2>
+              <p class="card-sub">Télécharge un fichier JSON avec tous les textes, séries et métadonnées des photos. Les images restent stockées sur le serveur.</p>
+              <a class="btn btn-ghost" id="export-btn" href="/api/admin/export">Télécharger la sauvegarde JSON <span aria-hidden="true">↓</span></a>
+              <div class="security-note">
+                <strong>Adresse du backstage</strong>
+                <code>https://kara.cheapllm.shop/admin</code>
+              </div>
+              <div class="security-note">
+                <strong>Stockage des photos</strong>
+                <code>/app/data/uploads</code>
+                <span>Volume persistant Dokploy — sauvegardé avec le serveur.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Series modal -->
+  <div class="modal" id="series-modal" hidden role="dialog" aria-modal="true" aria-labelledby="series-modal-title">
+    <div class="modal-backdrop" data-close-modal="series-modal"></div>
+    <form class="modal-card" id="series-form">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Série</p>
+          <h2 id="series-modal-title">Nouvelle série</h2>
+        </div>
+        <button class="modal-close" type="button" data-close-modal="series-modal" aria-label="Fermer">✕</button>
+      </div>
+      <input type="hidden" id="series-id">
+      <div class="form-grid two">
+        <label class="field">
+          <span>Titre *</span>
+          <input type="text" id="series-title" maxlength="120" required placeholder="Nocturne">
+        </label>
+        <label class="field">
+          <span>Sous-titre</span>
+          <input type="text" id="series-subtitle" maxlength="160" placeholder="Portraits à la lumière froide">
+        </label>
+        <label class="field">
+          <span>Année</span>
+          <input type="text" id="series-year" maxlength="20" placeholder="2026">
+        </label>
+        <label class="field">
+          <span>Catégorie</span>
+          <input type="text" id="series-category" maxlength="80" placeholder="Portrait, Mode, Éditorial…">
+        </label>
+      </div>
+      <label class="field">
+        <span>Description</span>
+        <textarea id="series-description" rows="3" maxlength="1200" placeholder="Quelques mots sur l’ambiance de la série…"></textarea>
+      </label>
+      <div class="cover-preview-row" id="series-cover-row" hidden>
+        <div class="cover-preview" id="series-cover-preview"></div>
+        <div>
+          <strong>Photo de couverture</strong>
+          <p>Choisis la couverture depuis l’onglet Photos (bouton « Couverture ») ou retire-la ici.</p>
+          <button class="btn btn-small btn-ghost" type="button" id="series-remove-cover">Retirer la couverture</button>
+        </div>
+      </div>
+      <label class="field checkbox-field">
+        <input type="checkbox" id="series-published" checked>
+        <span><strong>Publier cette série</strong><small>Si décoché, la série et ses photos sont masquées sur le site.</small></span>
+      </label>
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="submit">Enregistrer la série</button>
+        <button class="btn btn-ghost" type="button" data-close-modal="series-modal">Annuler</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Photo modal -->
+  <div class="modal" id="photo-modal" hidden role="dialog" aria-modal="true" aria-labelledby="photo-modal-title">
+    <div class="modal-backdrop" data-close-modal="photo-modal"></div>
+    <form class="modal-card modal-card-wide" id="photo-form">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Photo</p>
+          <h2 id="photo-modal-title">Modifier la photo</h2>
+        </div>
+        <button class="modal-close" type="button" data-close-modal="photo-modal" aria-label="Fermer">✕</button>
+      </div>
+      <input type="hidden" id="photo-id">
+      <div class="photo-modal-layout">
+        <div class="photo-modal-preview">
+          <img id="photo-preview" alt="">
+          <span class="photo-modal-dim" id="photo-dim"></span>
+        </div>
+        <div class="photo-modal-fields">
+          <label class="field">
+            <span>Titre</span>
+            <input type="text" id="photo-title" maxlength="160" placeholder="Titre de la photo">
+          </label>
+          <label class="field">
+            <span>Série</span>
+            <select id="photo-series"></select>
+          </label>
+          <label class="field">
+            <span>Légende</span>
+            <textarea id="photo-caption" rows="3" maxlength="1200" placeholder="Un mot sur cette image…"></textarea>
+          </label>
+          <div class="form-grid two">
+            <label class="field">
+              <span>Crédit / photographe</span>
+              <input type="text" id="photo-credit" maxlength="160" placeholder="Kara">
+            </label>
+            <label class="field">
+              <span>Année</span>
+              <input type="text" id="photo-year" maxlength="20" placeholder="2026">
+            </label>
+          </div>
+          <div class="check-row">
+            <label class="field checkbox-field">
+              <input type="checkbox" id="photo-published" checked>
+              <span><strong>Publiée</strong></span>
+            </label>
+            <label class="field checkbox-field">
+              <input type="checkbox" id="photo-featured">
+              <span><strong>À la une</strong></span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions modal-actions-split">
+        <div class="modal-actions-left">
+          <button class="btn btn-small btn-ghost" type="button" id="photo-set-cover">Mettre en couverture</button>
+          <button class="btn btn-small btn-danger" type="button" id="photo-delete">Supprimer</button>
+        </div>
+        <div class="modal-actions-right">
+          <button class="btn btn-primary" type="submit">Enregistrer</button>
+          <button class="btn btn-ghost" type="button" data-close-modal="photo-modal">Annuler</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Confirm modal -->
+  <div class="modal modal-confirm" id="confirm-modal" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-backdrop" data-confirm="cancel"></div>
+    <div class="modal-card modal-card-small">
+      <h2 id="confirm-title">Confirmer</h2>
+      <p id="confirm-message"></p>
+      <div class="modal-actions">
+        <button class="btn btn-danger" type="button" id="confirm-ok">Supprimer</button>
+        <button class="btn btn-ghost" type="button" id="confirm-cancel">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="/admin.js" defer></script>
+</body>
+</html>
