@@ -1,6 +1,6 @@
 import { Database } from "bun:sqlite";
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
-import { existsSync, mkdirSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const PORT = Number(process.env.PORT || 3000);
@@ -280,6 +280,22 @@ function seedDatabase() {
 }
 
 seedDatabase();
+
+function migrateDemoSvgs() {
+  const rows = db.query("SELECT filename FROM photos WHERE filename LIKE 'demo_%.svg'").all();
+  for (const row of rows) {
+    const file = path.join(UPLOADS_DIR, row.filename);
+    if (!existsSync(file)) continue;
+    const svg = readFileSync(file, "utf8");
+    const next = svg
+      .replaceAll("KARA / ARCHIVE", "KARA")
+      .replaceAll("DÉMO · Y2K", "DÉMO")
+      .replace(/>N° 0(\d)</g, ">0$1<");
+    if (next !== svg) writeFileSync(file, next, "utf8");
+  }
+}
+
+migrateDemoSvgs();
 
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */
