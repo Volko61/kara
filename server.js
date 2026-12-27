@@ -87,34 +87,34 @@ const DEFAULT_SETTINGS = {
   artist_name: "Kara",
   tagline: "Photographe & modèle",
   location: "Normandie, FR",
-  hero_kicker: "Portfolio digital · Édition Y2K",
+  hero_kicker: "Portrait · Mode · Éditorial",
   hero_title: "KARA",
-  hero_subtitle: "Portrait, mode et éditorial. Une archive visuelle entre ombre, peau et lumière.",
-  bio: "Photographe et modèle basée en Normandie. Je construis des images à la frontière du portrait, de la mode et de l’éditorial : des lumières crues, des textures froides, des présences qu’on n’oublie pas.",
-  about_text: "Kara est photographe et modèle en Normandie. Son univers mêle portraits intimes, mode et éditorial, avec une direction artistique tournée vers les contrastes : le noir profond, les reflets d’eau, le velours rouge et les teintes froides. Disponible pour des collaborations, des shootings et des projets éditoriaux.",
-  contact_text: "Une idée de série, un éditorial, une collaboration ? Écris-moi sur Instagram ou par mail — je réponds vite.",
+  hero_subtitle: "Portraits, mode et éditorial.",
+  bio: "Photographe et modèle en Normandie.",
+  about_text: "Photographe et modèle en Normandie. Portraits, mode et éditorial, souvent en lumière naturelle. Dispo pour des shootings et des collabs.",
+  contact_text: "Pour un shooting ou une collab, écris-moi sur Instagram.",
   instagram: "_kara_rch_",
   instagram_url: "https://www.instagram.com/_kara_rch_/",
   email: "",
-  footer_note: "Kara — Photographe & modèle · Normandie",
+  footer_note: "Kara — Photographe & modèle",
   show_book: 1,
 };
 
 const DEMO_SERIES = [
   {
     title: "Nocturne",
-    subtitle: "Portraits à la lumière froide",
+    subtitle: "Portraits de nuit",
     category: "Portrait",
     year: "2026",
-    description: "Une série nocturne, entre reflets d’eau et regards silencieux.",
+    description: "Quelques portraits pris à la tombée du jour.",
     palette: ["#071325", "#0e3b5c", "#5ce1ff", "#ff5bd8"],
   },
   {
     title: "Rouge Velours",
-    subtitle: "Éditorial couleur",
+    subtitle: "Éditorial",
     category: "Éditorial",
     year: "2026",
-    description: "Le rouge comme une présence : velours, peau et ombres profondes.",
+    description: "Une série en rouge et noir.",
     palette: ["#19040a", "#6e0d26", "#ff4f86", "#ffd0a8"],
   },
   {
@@ -122,16 +122,8 @@ const DEMO_SERIES = [
     subtitle: "Série aquatique",
     category: "Mode",
     year: "2025",
-    description: "Corps et reflets dans une eau sombre, presque irréelle.",
+    description: "Des images prises près de l’eau.",
     palette: ["#041a18", "#0f4a45", "#b9ff5c", "#79e8ff"],
-  },
-  {
-    title: "Portrait Nu",
-    subtitle: "Argentique & grain",
-    category: "Argentique",
-    year: "2025",
-    description: "Des portraits épurés, sans artifice, à la lumière naturelle.",
-    palette: ["#130d1c", "#3c2b58", "#d8c7ff", "#ffb4dd"],
   },
 ];
 
@@ -196,14 +188,14 @@ function demoSvg({ title, subtitle, palette, index }) {
     <circle cx="${w * 0.5}" cy="${h * 0.46}" r="${Math.min(w, h) * 0.19}" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="4 12"/>
     <path d="M ${w * 0.5} ${h * 0.46 - Math.min(w, h) * 0.31} L ${w * 0.5 + Math.min(w, h) * 0.08} ${h * 0.46 - Math.min(w, h) * 0.08} L ${w * 0.5 + Math.min(w, h) * 0.31} ${h * 0.46} L ${w * 0.5 + Math.min(w, h) * 0.08} ${h * 0.46 + Math.min(w, h) * 0.08} L ${w * 0.5} ${h * 0.46 + Math.min(w, h) * 0.31} L ${w * 0.5 - Math.min(w, h) * 0.08} ${h * 0.46 + Math.min(w, h) * 0.08} L ${w * 0.5 - Math.min(w, h) * 0.31} ${h * 0.46} L ${w * 0.5 - Math.min(w, h) * 0.08} ${h * 0.46 - Math.min(w, h) * 0.08} Z" fill="url(#chrome${uid})" opacity="0.9"/>
   </g>
-  <text x="68" y="112" fill="#ffffff" fill-opacity="0.8" font-family="'Courier New', monospace" font-size="24" letter-spacing="10">KARA / ARCHIVE</text>
-  <text x="${w - 68}" y="112" text-anchor="end" fill="#ffffff" fill-opacity="0.8" font-family="'Courier New', monospace" font-size="22" letter-spacing="4">N° 0${index + 1}</text>
+  <text x="68" y="112" fill="#ffffff" fill-opacity="0.8" font-family="'Courier New', monospace" font-size="24" letter-spacing="10">KARA</text>
+  <text x="${w - 68}" y="112" text-anchor="end" fill="#ffffff" fill-opacity="0.8" font-family="'Courier New', monospace" font-size="22" letter-spacing="4">0${index + 1}</text>
   <rect x="0" y="${h - 500}" width="${w}" height="500" fill="url(#fade${uid})"/>
   <text x="64" y="${h - 196}" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="${Math.min(120, w * 0.1)}" letter-spacing="-2">${xmlEscape(title)}</text>
   <text x="68" y="${h - 132}" fill="#ffffff" fill-opacity="0.8" font-family="'Courier New', monospace" font-size="25" letter-spacing="5">${xmlEscape(subtitle.toUpperCase())}</text>
   <g transform="translate(68 ${h - 88})">
     <rect width="176" height="42" rx="21" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.55"/>
-    <text x="88" y="28" text-anchor="middle" fill="#ffffff" font-family="'Courier New', monospace" font-size="19" letter-spacing="4">DÉMO · Y2K</text>
+    <text x="88" y="28" text-anchor="middle" fill="#ffffff" font-family="'Courier New', monospace" font-size="19" letter-spacing="4">DÉMO</text>
   </g>
   <rect width="${w}" height="${h}" fill="url(#lines${uid})" opacity="0.5"/>
 </svg>`;
@@ -269,7 +261,7 @@ function seedDatabase() {
           filename,
           `${s.title} — visuel ${p + 1}`,
           s.title,
-          p === 0 ? s.description : `${s.subtitle} · visuel de démonstration à remplacer.`,
+          p === 0 ? s.description : "",
           "Kara",
           s.year,
           w,

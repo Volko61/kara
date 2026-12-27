@@ -74,7 +74,6 @@
     setText("artist-location", s.location);
     setText("hero-subtitle", s.heroSubtitle);
     setText("about-text", s.aboutText);
-    setText("bio-text", s.bio);
     setText("contact-text", s.contactText);
     setText("footer-note", s.footerNote);
     setText("id-name", s.artistName);
@@ -137,7 +136,7 @@
     const grid = $("#series-grid");
     if (!grid) return;
     if (!state.series.length) {
-      grid.innerHTML = `<div class="empty-state"><span class="empty-star">✦</span><h3>Les séries arrivent</h3><p>Le book est en préparation.</p></div>`;
+      grid.innerHTML = `<div class="empty-state"><span class="empty-star">✦</span><h3>Pas encore de série.</h3><p>Ça arrive bientôt.</p></div>`;
       return;
     }
     grid.innerHTML = state.series
@@ -301,7 +300,7 @@
             <article class="book-page cover-page">
               <div class="book-cover-top"><span>KARA / BOOK</span><span>${esc(s?.location || "Normandie, FR")}</span></div>
               <div class="book-cover-center">
-                <span class="book-cover-kicker">✦ PORTFOLIO DIGITAL · Y2K EDITION ✦</span>
+                <span class="book-cover-kicker">✦ PHOTOGRAPHIE ✦</span>
                 <h3 class="book-cover-title">${esc((s?.heroTitle || s?.artistName || "KARA").toUpperCase())}</h3>
                 <p class="book-cover-sub">${esc(s?.tagline || "Photographe & modèle")}</p>
               </div>
@@ -316,8 +315,7 @@
             <article class="book-page end-page">
               <div class="book-end-top"><span>FIN DU BOOK</span><span>${pad2(totalPhotos)} IMAGES</span></div>
               <div class="book-end-center">
-                <h3 class="book-end-title">Merci d’avoir<br><em>feuilleté</em>.</h3>
-                <p class="book-cover-sub">On travaille ensemble ?</p>
+                <h3 class="book-end-title">Merci d’avoir<br><em>regardé</em>.</h3>
                 <a class="book-end-link" href="#contact">Me contacter <span aria-hidden="true">↗</span></a>
               </div>
               <div class="book-end-bottom"><span>${esc(s?.instagram ? `@${s.instagram.replace(/^@+/, "")}` : "")}</span><span>KARA © ${new Date().getFullYear()}</span></div>

@@ -671,7 +671,6 @@
     ["set-hero-title", "heroTitle"],
     ["set-hero-subtitle", "heroSubtitle"],
     ["set-about-text", "aboutText"],
-    ["set-bio", "bio"],
     ["set-contact-text", "contactText"],
   ];
 

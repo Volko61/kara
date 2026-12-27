@@ -22,7 +22,7 @@ ADMIN_PASSWORD='mon-mot-de-passe' SESSION_SECRET='une-longue-cle-aleatoire' \
 - Backstage : http://localhost:3000/admin
 - Santé : http://localhost:3000/healthz
 
-Au premier démarrage, la base est créée avec 4 séries et 8 visuels de démonstration (SVG marqués « DÉMO »). Ils peuvent être supprimés depuis l’admin dès que les vraies photos sont ajoutées.
+Au premier démarrage, la base est créée avec 3 séries et 6 visuels de démonstration (SVG marqués « DÉMO »). Ils peuvent être supprimés depuis l’admin dès que les vraies photos sont ajoutées.
 
 ## Variables d’environnement
 
