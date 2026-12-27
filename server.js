@@ -87,11 +87,11 @@ const DEFAULT_SETTINGS = {
   artist_name: "Kara",
   tagline: "Photographe & modèle",
   location: "Normandie, FR",
-  hero_kicker: "Portrait · Mode · Éditorial",
+  hero_kicker: "",
   hero_title: "KARA",
-  hero_subtitle: "Portraits, mode et éditorial.",
+  hero_subtitle: "",
   bio: "Photographe et modèle en Normandie.",
-  about_text: "Photographe et modèle en Normandie. Portraits, mode et éditorial, souvent en lumière naturelle. Dispo pour des shootings et des collabs.",
+  about_text: "Photographe et modèle en Normandie. Dispo pour des shootings et des collabs.",
   contact_text: "Pour un shooting ou une collab, écris-moi sur Instagram.",
   instagram: "_kara_rch_",
   instagram_url: "https://www.instagram.com/_kara_rch_/",
@@ -103,15 +103,15 @@ const DEFAULT_SETTINGS = {
 const DEMO_SERIES = [
   {
     title: "Nocturne",
-    subtitle: "Portraits de nuit",
+    subtitle: "Série de nuit",
     category: "Portrait",
     year: "2026",
-    description: "Quelques portraits pris à la tombée du jour.",
+    description: "Quelques images prises à la tombée du jour.",
     palette: ["#071325", "#0e3b5c", "#5ce1ff", "#ff5bd8"],
   },
   {
     title: "Rouge Velours",
-    subtitle: "Éditorial",
+    subtitle: "Rouge & noir",
     category: "Éditorial",
     year: "2026",
     description: "Une série en rouge et noir.",
@@ -243,10 +243,10 @@ function seedDatabase() {
         const photoId = newId("p");
         const variantIndex = photoIndex;
         photoIndex += 1;
-        const filename = `demo_${photoId}_v2.svg`;
+        const filename = `demo_${photoId}_v3.svg`;
         const svg = demoSvg({
           title: s.title,
-          subtitle: p === 0 ? s.subtitle : `${s.category} · ${s.year}`,
+          subtitle: p === 0 ? s.subtitle : `${s.subtitle} · ${s.year}`,
           palette: s.palette,
           index: variantIndex,
         });
@@ -284,15 +284,22 @@ seedDatabase();
 function migrateDemoSvgs() {
   const rows = db.query("SELECT id, filename FROM photos WHERE filename LIKE 'demo_%.svg'").all();
   for (const row of rows) {
-    if (row.filename.includes("_v2.svg")) continue;
+    if (row.filename.includes("_v3.svg")) continue;
     const oldFile = path.join(UPLOADS_DIR, row.filename);
     if (!existsSync(oldFile)) continue;
     const svg = readFileSync(oldFile, "utf8");
     const next = svg
       .replaceAll("KARA / ARCHIVE", "KARA")
       .replaceAll("DÉMO · Y2K", "DÉMO")
-      .replace(/>N° 0(\d)</g, ">0$1<");
-    const newFilename = row.filename.replace(/\.svg$/i, "_v2.svg");
+      .replace(/>N° 0(\d)</g, ">0$1<")
+      .replaceAll("PORTRAITS À LA LUMIÈRE FROIDE", "SÉRIE DE NUIT")
+      .replaceAll("PORTRAITS DE NUIT", "SÉRIE DE NUIT")
+      .replaceAll("PORTRAIT · 2026", "SÉRIE DE NUIT · 2026")
+      .replaceAll("ÉDITORIAL COULEUR", "ROUGE &amp; NOIR")
+      .replaceAll("ÉDITORIAL · 2026", "ROUGE &amp; NOIR · 2026")
+      .replaceAll("ÉDITORIAL", "ROUGE &amp; NOIR")
+      .replaceAll("MODE · 2025", "SÉRIE AQUATIQUE · 2025");
+    const newFilename = row.filename.replace(/(?:_v2)?\.svg$/i, "_v3.svg");
     writeFileSync(path.join(UPLOADS_DIR, newFilename), next, "utf8");
     unlinkSync(oldFile);
     db.query("UPDATE photos SET filename = ?, thumb_filename = ? WHERE id = ?").run(newFilename, newFilename, row.id);

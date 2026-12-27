@@ -72,7 +72,7 @@
         <button class="admin-nav-btn" type="button" data-tab="security"><span class="nav-num">04</span> Sécurité</button>
         <div class="admin-nav-note">
           <span class="pulse-dot"></span>
-          <span>Mode admin actif</span>
+          <span>Admin actif</span>
         </div>
       </nav>
 
@@ -127,7 +127,7 @@
             </button>
             <button class="quick-card" type="button" data-goto="series">
               <span class="quick-icon">◈</span>
-              <span><strong>Créer une série</strong><small>Portrait, éditorial, mode, argentique…</small></span>
+              <span><strong>Créer une série</strong><small>Par thème, lieu ou année…</small></span>
               <span class="quick-arrow" aria-hidden="true">→</span>
             </button>
             <button class="quick-card" type="button" data-goto="settings">
@@ -242,19 +242,9 @@
 
             <div class="form-section">
               <h2>Accueil & book</h2>
-              <div class="form-grid two">
-                <label class="field">
-                  <span>Petit texte au-dessus du titre</span>
-                  <input type="text" id="set-hero-kicker" maxlength="140">
-                </label>
-                <label class="field">
-                  <span>Titre principal</span>
-                  <input type="text" id="set-hero-title" maxlength="80" placeholder="KARA">
-                </label>
-              </div>
               <label class="field">
-                <span>Sous-titre d’accueil</span>
-                <textarea id="set-hero-subtitle" rows="2" maxlength="300"></textarea>
+                <span>Titre principal</span>
+                <input type="text" id="set-hero-title" maxlength="80" placeholder="KARA">
               </label>
               <label class="field checkbox-field">
                 <input type="checkbox" id="set-show-book">
@@ -351,7 +341,7 @@
         </label>
         <label class="field">
           <span>Sous-titre</span>
-          <input type="text" id="series-subtitle" maxlength="160" placeholder="Portraits à la lumière froide">
+          <input type="text" id="series-subtitle" maxlength="160" placeholder="Sous-titre de la série">
         </label>
         <label class="field">
           <span>Année</span>
@@ -359,7 +349,7 @@
         </label>
         <label class="field">
           <span>Catégorie</span>
-          <input type="text" id="series-category" maxlength="80" placeholder="Portrait, Mode, Éditorial…">
+          <input type="text" id="series-category" maxlength="80" placeholder="Catégorie (optionnel)">
         </label>
       </div>
       <label class="field">

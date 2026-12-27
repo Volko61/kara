@@ -68,11 +68,9 @@
     const s = state.settings;
     if (!s) return;
     document.title = `${s.artistName} — ${s.tagline} · ${s.location}`;
-    setText("hero-kicker", s.heroKicker);
     setText("hero-title", s.heroTitle || s.artistName);
     setText("artist-tagline", s.tagline);
     setText("artist-location", s.location);
-    setText("hero-subtitle", s.heroSubtitle);
     setText("about-text", s.aboutText);
     setText("contact-text", s.contactText);
     setText("footer-note", s.footerNote);
@@ -142,13 +140,12 @@
     grid.innerHTML = state.series
       .map((s, i) => {
         const cover = s.cover?.thumbUrl || s.cover?.url || "";
-        const meta = [s.year, s.category].filter(Boolean).join(" · ");
+        const meta = s.year || "";
         return `
           <button class="series-card" type="button" data-series-id="${esc(s.id)}" aria-label="Voir la série ${esc(s.title)}">
             <div class="series-cover">
               ${cover ? `<img src="${esc(cover)}" alt="${esc(s.title)} — ${esc(s.subtitle || "série")}" loading="lazy" decoding="async">` : ""}
               <span class="series-number">${pad2(i + 1)}</span>
-              ${s.category ? `<span class="series-cat">${esc(s.category)}</span>` : ""}
               <span class="series-hover">Ouvrir la série ↗</span>
             </div>
             <div class="series-info">
@@ -305,7 +302,7 @@
                 <p class="book-cover-sub">${esc(s?.tagline || "Photographe & modèle")}</p>
               </div>
               <div class="book-cover-bottom">
-                <span>${esc(s?.heroSubtitle || "")}</span>
+                <span>${esc(s?.instagram ? `@${s.instagram.replace(/^@+/, "")}` : "")}</span>
                 <span class="book-cover-star" aria-hidden="true">✦</span>
               </div>
             </article>`;

@@ -667,9 +667,7 @@
     ["set-instagram", "instagram"],
     ["set-email", "email"],
     ["set-footer-note", "footerNote"],
-    ["set-hero-kicker", "heroKicker"],
     ["set-hero-title", "heroTitle"],
-    ["set-hero-subtitle", "heroSubtitle"],
     ["set-about-text", "aboutText"],
     ["set-contact-text", "contactText"],
   ];
