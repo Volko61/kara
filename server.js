@@ -243,7 +243,7 @@ function seedDatabase() {
         const photoId = newId("p");
         const variantIndex = photoIndex;
         photoIndex += 1;
-        const filename = `demo_${photoId}.svg`;
+        const filename = `demo_${photoId}_v2.svg`;
         const svg = demoSvg({
           title: s.title,
           subtitle: p === 0 ? s.subtitle : `${s.category} · ${s.year}`,
@@ -282,16 +282,20 @@ function seedDatabase() {
 seedDatabase();
 
 function migrateDemoSvgs() {
-  const rows = db.query("SELECT filename FROM photos WHERE filename LIKE 'demo_%.svg'").all();
+  const rows = db.query("SELECT id, filename FROM photos WHERE filename LIKE 'demo_%.svg'").all();
   for (const row of rows) {
-    const file = path.join(UPLOADS_DIR, row.filename);
-    if (!existsSync(file)) continue;
-    const svg = readFileSync(file, "utf8");
+    if (row.filename.includes("_v2.svg")) continue;
+    const oldFile = path.join(UPLOADS_DIR, row.filename);
+    if (!existsSync(oldFile)) continue;
+    const svg = readFileSync(oldFile, "utf8");
     const next = svg
       .replaceAll("KARA / ARCHIVE", "KARA")
       .replaceAll("DÉMO · Y2K", "DÉMO")
       .replace(/>N° 0(\d)</g, ">0$1<");
-    if (next !== svg) writeFileSync(file, next, "utf8");
+    const newFilename = row.filename.replace(/\.svg$/i, "_v2.svg");
+    writeFileSync(path.join(UPLOADS_DIR, newFilename), next, "utf8");
+    unlinkSync(oldFile);
+    db.query("UPDATE photos SET filename = ?, thumb_filename = ? WHERE id = ?").run(newFilename, newFilename, row.id);
   }
 }
 
